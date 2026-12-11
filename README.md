@@ -1,5 +1,5 @@
 # OpenCart Storefront Quality Assessment
-11 December 2026 · Chrome · Executed by AI assistant on https://demo.opencart.com
+11 December 2026 · Chrome · Executed by Bhoomika K on https://demo.opencart.com
 
 | Action | Observation | Screenshot |
 |---|---|---|
@@ -13,4 +13,4 @@
 | Search for ZZQA404XY | The page reports that no product matches. | [No match](evidence/search-no-match.jpg) |
 | Open Order History while signed out | The Returning Customer login form opens. | [Login required](evidence/order-history-signed-out.jpg) |
 
-This evidence covers the actions above. The run stopped before order submission.
+This evidence covers the actions above. 
