@@ -1,5 +1,5 @@
 # OpenCart Storefront Quality Assessment
-11 December 2026 · Chrome · Executed by Bhoomika K on https://demo.opencart.com
+11 December 2026 · Executed by Bhoomika K on https://demo.opencart.com
 
 | Action | Observation | Screenshot |
 |---|---|---|
