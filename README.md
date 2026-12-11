@@ -37,3 +37,27 @@
 **Actual:** The line total is $244.40, while the cart total is $246.40.
 
 **Evidence:** [Two units](evidence/cart-two.jpg), [Checkout](evidence/checkout-summary.jpg)
+
+## Cart retest
+
+**Executed by AI assistant** · 11 December 2026 · Chrome · OS unverified
+
+Each test used a cart with a single product. The iPhone unit price was $123.20. The comparison product was a $2,000.00 MacBook Pro. Its cart showed no eco-tax charge. It carried a stock warning, but the cart allowed quantity updates. The invalid-input checks used the expectations below as usability criteria.
+
+| Action | Expected | Actual | Status | Screenshot |
+|---|---|---|---|---|
+| iPhone × 2 | Line and cart total $246.40. | Line $244.40. Cart $246.40. | Fail | [View](evidence/cart-retest/iphone-2.jpg) |
+| iPhone × 3 | Line and cart total $369.60. | Line $365.60. Cart $369.60. | Fail | [View](evidence/cart-retest/iphone-3.jpg) |
+| iPhone × 5 | Line and cart total $616.00. | Line $608.00. Cart $616.00. | Fail | [View](evidence/cart-retest/iphone-5.jpg) |
+| MacBook Pro × 2 | Line and cart total $4,000.00. | Line and cart both $4,000.00. | Pass | [View](evidence/cart-retest/mac-2.jpg) |
+| MacBook Pro × 3 | Line and cart total $6,000.00. | Line and cart both $6,000.00. | Pass | [View](evidence/cart-retest/mac-3.jpg) |
+| MacBook Pro × 5 | Line and cart total $10,000.00. | Line and cart both $10,000.00. | Pass | [View](evidence/cart-retest/mac-5.jpg) |
+| Update quantity to 0 | Remove the item or ask for a positive quantity. | The item disappeared. The cart total became $0.00. | Pass | [View](evidence/cart-retest/zero.jpg) |
+| Update quantity to -1 | Reject the negative quantity and keep the original item. | The item disappeared. The cart total became $0.00. | Fail | [View](evidence/cart-retest/negative.jpg) |
+| Update quantity to abc | Reject the text and keep the original item. | The item disappeared. The cart total became $0.00. The page reported a successful update. | Fail | [View](evidence/cart-retest/text.jpg) |
+| Update quantity to 1.5 | Ask for a whole number. | The field returned to 1. The page reported success, and the total stayed $123.20. | Fail | [View](evidence/cart-retest/decimal.jpg) |
+| Update quantity to 999999 | If accepted, both totals should equal 999999 × $123.20, or $123,199,876.80. | The cart kept 999999 and marked the item with three asterisks. Line $121,199,880.80. Cart $123,199,876.80. | Fail | [View](evidence/cart-retest/large.jpg) |
+| Remove the only item | The cart is empty and its total is zero. | The page said the cart was empty. The cart indicator showed 0 items and $0.00. | Pass | [View](evidence/cart-retest/remove.jpg) |
+| Change USD to EUR with one iPhone | Show euro prices. The unit price, line total and cart total should match for one item. | All three changed from $123.20 to 114.06€. Quantity stayed at 1. | Pass | [View](evidence/cart-retest/euro.jpg) |
+
+BUG-001 reproduced at all three iPhone quantities. The line was short by $2.00 at quantity 2, $4.00 at quantity 3 and $8.00 at quantity 5. **Possible cause:** The line calculation may count the $2.00 eco tax once per line. The cart breakdown showed $4.00, $6.00 and $10.00 in eco tax respectively. The calculation itself was not inspected.
